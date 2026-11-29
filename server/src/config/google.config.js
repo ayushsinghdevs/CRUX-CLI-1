@@ -3,5 +3,5 @@ dotenv.config();
 
 export const config = {
     googleApiKey : process.env.GOOGLE_GENERATIVE_AI_API_KEY || "",
-    model:process.env.CRUX_MODEL || "gemini-3.8-flash"
+    model:process.env.CRUX_MODEL || "gemini-4-hydrogen"
 }
