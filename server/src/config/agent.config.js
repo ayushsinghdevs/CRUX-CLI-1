@@ -1,7 +1,7 @@
 import { promises as fs } from 'fs';
 import path from 'path';
 import chalk from 'chalk';
-import { generateText } from 'ai';
+import { generateText, Output } from 'ai';
 import { z } from 'zod';
 
 /**
@@ -92,7 +92,9 @@ export async function generateApplication(description, aiService, cwd = process.
 
     const result = await generateText({
       model: aiService.model,
-      schema: ApplicationSchema,
+      output: Output.object({
+        schema: ApplicationSchema
+      }),
       prompt: `Create a complete, production-ready application for: ${description}
 
 CRITICAL REQUIREMENTS:
@@ -114,7 +116,7 @@ Provide:
 - Make it visually appealing and functional`,
     });
     
-    const application = result.object;
+    const application = result.output;
     
     printSystem(chalk.green(`\n✅ Generated: ${application.folderName}\n`));
     printSystem(chalk.gray(`Description: ${application.description}\n`));
